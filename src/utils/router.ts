@@ -83,6 +83,29 @@ const getUseModel = async (
     return req.body.model;
   }
 
+  // Check for OpenAI response_format and route accordingly
+  if (req.body.response_format) {
+    const { type, json_schema } = req.body.response_format;
+
+    // Route to structured output model for json_schema
+    if (type === "json_schema" && config.Router.structuredOutput) {
+      req.log.info("Using structured output model for json_schema response format");
+      return config.Router.structuredOutput;
+    }
+
+    // Route to JSON mode model for json_object
+    if (type === "json_object" && config.Router.jsonMode) {
+      req.log.info("Using JSON mode model for json_object response format");
+      return config.Router.jsonMode;
+    }
+  }
+
+  // Check for OpenAI predicted outputs and route accordingly
+  if (req.body.prediction && config.Router.predictedOutput) {
+    req.log.info("Using predicted output model for request with prediction");
+    return config.Router.predictedOutput;
+  }
+
   // if tokenCount is greater than the configured threshold, use the long context model
   const longContextThreshold = config.Router.longContextThreshold || 60000;
   const lastUsageThreshold =
@@ -101,14 +124,14 @@ const getUseModel = async (
   }
   if (
     req.body?.system?.length > 1 &&
-    req.body?.system[1]?.text?.startsWith("<CCR-SUBAGENT-MODEL>")
+    req.body?.system[1]?.text?.startsWith("<CR-SUBAGENT-MODEL>")
   ) {
     const model = req.body?.system[1].text.match(
-      /<CCR-SUBAGENT-MODEL>(.*?)<\/CCR-SUBAGENT-MODEL>/s
+      /<CR-SUBAGENT-MODEL>(.*?)<\/CR-SUBAGENT-MODEL>/s
     );
     if (model) {
       req.body.system[1].text = req.body.system[1].text.replace(
-        `<CCR-SUBAGENT-MODEL>${model[1]}</CCR-SUBAGENT-MODEL>`,
+        `<CR-SUBAGENT-MODEL>${model[1]}</CR-SUBAGENT-MODEL>`,
         ""
       );
       return model[1];
