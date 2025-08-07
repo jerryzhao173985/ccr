@@ -1,7 +1,7 @@
 {
   "name": "@jerryzhao173985/ccr",
   "version": "1.0.50-fork",
-  "description": "Claude Code Router with complete OpenAI Responses API support - Fork with enhanced features",
+  "description": "Claude Router (CR) - Enhanced LLM routing with complete OpenAI Responses API support",
   "bin": {
     "cr": "./dist/cli.js"
   },
