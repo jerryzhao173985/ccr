@@ -131,8 +131,8 @@ async function run(options: RunOptions = {}) {
       PORT: servicePort,
       LOG_FILE: join(
         homedir(),
-        ".cr-router",
-        "cr-router.log"
+        ".claude-router",
+        "claude-router.log"
       ),
     },
     logger: loggerConfig,
