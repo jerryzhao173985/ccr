@@ -342,7 +342,7 @@ You can also create your own transformers and load them via the `transformers` f
 {
   "transformers": [
     {
-      "path": "/User/xxx/.claude-code-router/plugins/gemini-cli.js",
+      "path": "/User/xxx/.claude-router/plugins/gemini-cli.js",
       "options": {
         "project": "xxx"
       }
@@ -375,7 +375,7 @@ In your `config.json`:
 
 ```json
 {
-  "CUSTOM_ROUTER_PATH": "/User/xxx/.claude-code-router/custom-router.js"
+  "CUSTOM_ROUTER_PATH": "/User/xxx/.claude-router/custom-router.js"
 }
 ```
 
@@ -384,7 +384,7 @@ The custom router file must be a JavaScript module that exports an `async` funct
 Here is an example of a `custom-router.js` based on `custom-router.example.js`:
 
 ```javascript
-// /User/xxx/.claude-code-router/custom-router.js
+// /User/xxx/.claude-router/custom-router.js
 
 /**
  * A custom router function to determine which model to use based on the request.
@@ -456,8 +456,8 @@ jobs:
       - name: Prepare Environment
         run: |
           curl -fsSL https://bun.sh/install | bash
-          mkdir -p $HOME/.claude-code-router
-          cat << 'EOF' > $HOME/.claude-code-router/config.json
+          mkdir -p $HOME/.claude-router
+          cat << 'EOF' > $HOME/.claude-router/config.json
           {
             "log": true,
             "NON_INTERACTIVE_MODE": true,
